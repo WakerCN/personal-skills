@@ -1,0 +1,7 @@
+{
+  "name": "yuque-open",
+  "private": true,
+  "description": "语雀 OpenAPI skill：只依赖 YUQUE_TOKEN，可选 Cookie 上传图片/附件",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

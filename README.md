@@ -5,11 +5,13 @@
 | 技能 | 用途 | 触发 |
 |---|---|---|
 | `learn-by-practice` | 围绕指定材料逐题诊断、练习与反馈 | 「learn by practice」/「learn-by-practice」 |
+| `yuque-open` | 语雀文档读写、目录、Markdown 美化上传；只需 `YUQUE_TOKEN`，可选 Cookie 传图 | 「语雀」「yuque」「上传到语雀」 |
 
 ## 在 Multica 里安装
 
 ```bash
 multica skill import --url github.com/WakerCN/personal-skills/tree/main/skills/learn-by-practice
+multica skill import --url github.com/WakerCN/personal-skills/tree/main/skills/yuque-open
 ```
 
 导入后记得把技能绑定到目标 agent：
@@ -30,7 +32,10 @@ multica skill refresh <skill-id>
 
 ```bash
 npx skills add WakerCN/personal-skills --skill learn-by-practice -g
+npx skills add WakerCN/personal-skills --skill yuque-open -g
 ```
+
+`yuque-open` 需要先配置 `export YUQUE_TOKEN=<语雀 Token>`，企业空间再加 `YUQUE_HOST`，详见 `skills/yuque-open/SKILL.md`。
 
 ## 维护约定
 
