@@ -1,0 +1,15 @@
+import {T,S,LN,AR,CROSS,CHECK,save} from '../scripts/scene.mjs';
+T('title',40,30,'校验闸门挡住错误输入',30);
+T('sub',40,80,'用水管与闸门表达控制点，绿勾表示可继续流动',18,'#757575');
+S('pipe','rectangle',60,185,225,65,'',{backgroundColor:'#d0ebff',strokeColor:'#1971c2'});
+AR('water',80,215,[[0,0],[170,0]],{strokeColor:'#1971c2'});
+LN('gate',330,150,[[0,0],[0,135]],{strokeColor:'#5f3dc4',strokeWidth:6});
+S('wheel','ellipse',304,112,52,52,'',{strokeColor:'#5f3dc4'});
+T('label',285,310,'校验闸门',22,'#5f3dc4');
+AR('ok',380,217,[[0,0],[200,0]],{strokeColor:'#2f9e44'});
+CHECK('keep',620,185,65,60);
+T('result',590,310,'有效数据继续',22,'#2f9e44');
+AR('bad',350,350,[[0,0],[0,65],[180,0]],{strokeColor:'#e03131'});
+CROSS('drop',560,380,50,50);
+T('error',650,388,'错误输入停止',20,'#e03131');
+save(process.argv[2] || 'out/gate.excalidraw');

@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="noto/400.css">
+<script>window.EXCALIDRAW_ASSET_PATH = './';</script><script src="lib.js"></script></head><body>
+<script>
+window.prepare = async function(scene) {
+  const restored = ExcalidrawLib.restore({elements:scene.elements || [], appState:scene.appState || {}, files:scene.files || {}}, null, null);
+  for (const e of restored.elements.filter(e => e.type === 'text' && !e.isDeleted)) {
+    await document.fonts.load(`${e.fontSize}px Helvetica`, e.text);
+  }
+  await document.fonts.ready;
+  return restored;
+};
+window.canvasFor = async function(scene, scale) {
+  const restored = await window.prepare(scene);
+  return ExcalidrawLib.exportToCanvas({elements:restored.elements, files:restored.files,
+    appState:{...restored.appState, exportWithDarkMode:false, exportBackground:true, viewBackgroundColor:'#ffffff'},
+    exportPadding:24, getDimensions:(w,h)=>({width:Math.round(w*scale),height:Math.round(h*scale),scale})});
+};
+</script></body></html>
