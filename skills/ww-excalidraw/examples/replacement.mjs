@@ -1,0 +1,13 @@
+import {T,S,LN,AR,CROSS,CHECK,save} from '../scripts/scene.mjs';
+T('title',40,30,'删除旧钥匙，保留有效入口',30);
+T('sub',40,80,'红叉表示撤销；绿勾表示保留，而非重复堆砌说明框',18,'#757575');
+S('ring','ellipse',75,175,72,72,'',{strokeColor:'#e03131'});
+LN('key',146,210,[[0,0],[110,0],[110,25],[85,25]],{strokeColor:'#e03131',strokeWidth:5});
+CROSS('revoke',80,160,155,110);
+T('old',100,300,'旧钥匙撤销',22,'#e03131');
+AR('next',310,215,[[0,0],[150,0]],{strokeColor:'#868e96'});
+S('door','rectangle',520,140,140,150,'',{backgroundColor:'#ebfbee',strokeColor:'#2f9e44'});
+S('knob','ellipse',628,213,10,10,'',{backgroundColor:'#2f9e44'});
+CHECK('valid',700,185,70,65);
+T('new',540,320,'有效入口保留',22,'#2f9e44');
+save(process.argv[2] || 'out/replacement.excalidraw');

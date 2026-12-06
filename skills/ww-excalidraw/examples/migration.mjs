@@ -1,0 +1,14 @@
+import {T,S,LN,AR,CHECK,save} from '../scripts/scene.mjs';
+T('title',40,30,'共享配方与原图，两端生成同样的素材',30);
+T('sub',40,80,'运行时各自独立；同步库负责原图、名称映射和处理参数',18,'#757575');
+S('bookleft','rectangle',60,170,130,160,'',{backgroundColor:'#fff3bf'});
+S('bookright','rectangle',190,170,130,160,'',{backgroundColor:'#fff9db'});
+LN('spine',190,170,[[0,0],[0,160]]);
+T('recipe',80,205,'统一配方',22);
+T('source',210,255,'共享原图',22);
+AR('sync',350,240,[[0,0],[150,0]],{strokeColor:'#1971c2'});
+S('screen','rectangle',550,170,220,150,'',{backgroundColor:'#ebfbee',strokeColor:'#2f9e44'});
+LN('base',525,340,[[0,0],[270,0],[245,20],[25,20],[0,0]],{strokeColor:'#2f9e44'});
+CHECK('ready',630,212,60,55);
+T('result',535,390,'换电脑无需重复解释',22,'#2f9e44');
+save(process.argv[2] || 'out/migration.excalidraw');

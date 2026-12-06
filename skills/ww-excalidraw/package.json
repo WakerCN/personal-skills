@@ -1,0 +1,21 @@
+{
+  "name": "ww-excalidraw",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "test": "node --test tests/portable.test.mjs"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "0.18.0",
+    "@fontsource/noto-sans-sc": "5.2.5",
+    "esbuild": "0.25.0",
+    "puppeteer-core": "23.0.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "sharp": "0.33.5"
+  }
+}
