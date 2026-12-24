@@ -1,0 +1,408 @@
+{
+ "17a5694090715a7b8b4f0168c2b46cff": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "mermaid"
+ },
+ "18a2a0a25eb5500a1ff1d44cf28bf4fa": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "mirage"
+ },
+ "1a0c0c78c51980186f42d5a77ff64803": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "小哈商家端微信"
+ },
+ "1d2b232a7d93293f02f8199dabd438a1": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "figma"
+ },
+ "2149b5eaa56c19e888e8da4772b9a5f4": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "deploy"
+ },
+ "230e80fe760e6e003fa06b90faf6549e": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "语雀"
+ },
+ "28dfbb82b8aadbf61a80b854b5087c9d": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "chrome"
+ },
+ "29b8ec008f86fa212192e5aea13b1147": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "openclaw"
+ },
+ "2c5516704f25e783e771710c7efcc94a": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "omp"
+ },
+ "2ca0070e339a5eb751c9e9cc434f3a2b": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "apple"
+ },
+ "37e8df29c3c2eb03c7137b5ec4872740": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "xai"
+ },
+ "3c3d0466491fcaf11a62f027a57c0f58": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "微信"
+ },
+ "3dea9f0271fbfafa6f021ca3bd71c3c5": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "excalidraw"
+ },
+ "40c9bd9ba221d75fda4e3b0e3e407e0b": {
+  "box": 0.7344,
+  "kind": "glyph",
+  "margin": 0.1328,
+  "size": 256,
+  "stem": "googlegemini"
+ },
+ "427066a254980885f99b7cb78ac0f2dd": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "claude"
+ },
+ "46c105aec29a1455139e9c1e3a8a30e0": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "deepseek"
+ },
+ "505cd777e726446af7a2daed80518c02": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "hermes"
+ },
+ "50a9e230c1f5b6daa73d5421530b0386": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "github"
+ },
+ "5196151287d0b8c4f310e649bbb7d3fa": {
+  "box": 0.9219,
+  "kind": "plate",
+  "margin": 0.0391,
+  "size": 256,
+  "stem": "zcode"
+ },
+ "53afd1cfb7a9656aab3662210e2981d9": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "aliyun"
+ },
+ "567e790684a3ae67dffea2ce6dfa06c4": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "kiro"
+ },
+ "5dad9745e032e80381c496d603b8e084": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "kimi"
+ },
+ "67095c8ee54a5c11da131b3bde491c07": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "dingtalk"
+ },
+ "68bdf6443629b6d7e1a0ea38d575fa08": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "openai"
+ },
+ "73eb713fe3e7ed7f146f8a29824ff75a": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "workbuddy"
+ },
+ "76420fe2356c33c80f50bfb1522054cc": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "问题反馈"
+ },
+ "884649b05e0583756da12f31d778a38b": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "devops-256"
+ },
+ "8ab29ac6ce33b92cf20af0018785d2a1": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "android"
+ },
+ "8d653f00fcf71475875960125f9b7cc3": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "哈啰"
+ },
+ "8f5561002d3a9a3f6b8614f00980976d": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "utools"
+ },
+ "97e266abf292ce0e830916e2db88b1e1": {
+  "box": 0.9531,
+  "kind": "plate",
+  "margin": 0.0234,
+  "size": 256,
+  "stem": "小哈商家端微信小程序"
+ },
+ "980888fe8f400b380f14ec4d4108880a": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "opencode"
+ },
+ "9a6de7ef47eb5ed3edeb8139fb5820f0": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "cc-switch"
+ },
+ "9a71510cdbc17ed0b7d2bbf0b1e7ea68": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "ccr"
+ },
+ "9b5a7de966963acfdd24d38207df1b8a": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "顺丰"
+ },
+ "a83f3800370d4c2a9cd7e48af22e48df": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "codebuddy"
+ },
+ "aa3a6f867ce082b33a757f3c47c10e2d": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "sunflower"
+ },
+ "bc39157f2852a9649ff6bacc3ad60a87": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "figma-512"
+ },
+ "bf0224d5f90e64dfba88dafc6a1c49ab": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "终端"
+ },
+ "c0d73f95acd6812cff80cdbbfb8522f4": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "pharos"
+ },
+ "c238e973b18e8a8f6a592325e121b8b5": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "atlas"
+ },
+ "c4eaae085111e6899a6c6410ec59187c": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "小哈商户小程序"
+ },
+ "c69a43adff040ee3defddf4940e18e16": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "multica"
+ },
+ "cf666014aeb983138f8438a1d08ecbef": {
+  "box": 0.9609,
+  "kind": "plate",
+  "margin": 0.0195,
+  "size": 256,
+  "stem": "command-code"
+ },
+ "cf6d28f6218c5918767441cc8d4ea9b0": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "antigravity"
+ },
+ "d03a7a9bb9de4d8f25a8668166d1c07a": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "githubcopilot"
+ },
+ "d13fb3becfcd4178c9e9705af69663b4": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "小哈掌柜商家版"
+ },
+ "d3a4313e060b44d517db3d4e93da5412": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "pi"
+ },
+ "dc058448853da8989ee4ea232fadcafa": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "edge"
+ },
+ "e059aeceb754b67f339da4d1d61cd66d": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "metis"
+ },
+ "e1241c1ff95bbbfaed2d2f79b7e7877e": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "jarvis"
+ },
+ "e3f1bee1f9e2b99ca859c03ca0cb2493": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "safari"
+ },
+ "eb762a7925133f67bf5dc3f74beaad01": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "gitlab"
+ },
+ "ed58f47a80cdfeb3536651e3a2e9f631": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "钉钉"
+ },
+ "f4936c2d42676e53daebcffdd86e56b9": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "rocket"
+ },
+ "f89a00f6d9d6b74f9e2dc53b935b7893": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "t3-avatar"
+ },
+ "f8cd1e389444a4dacefb378cdf1c9845": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "minimax"
+ },
+ "f9d873f56102ef86d19f465ef77b50b3": {
+  "box": 0.7383,
+  "kind": "glyph",
+  "margin": 0.1309,
+  "size": 256,
+  "stem": "finder"
+ }
+}

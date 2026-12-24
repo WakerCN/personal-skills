@@ -1,0 +1,47 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="./app.css">
+<style>html,body{margin:0;padding:0;background:#fff}#root{display:none}</style>
+</head><body>
+<div id="root"></div>
+<script src="./lib.js"></script>
+<script>
+function b64(bytes){let bin="";const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk){bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+chunk));}return btoa(bin);}
+function prep(sceneJson){
+  const s = JSON.parse(sceneJson);
+  const lib = window.ExcalidrawLib;
+  const restored = lib.restore({ elements: s.elements || [], appState: s.appState || {}, files: s.files || {} }, null, null);
+  return { lib, s,
+    elements: restored.elements,
+    appState: Object.assign({ exportWithDarkMode:false, exportBackground:true, exportPadding:24,
+      viewBackgroundColor: (s.appState && s.appState.viewBackgroundColor) || "#ffffff" }, s.appState || {}),
+    files: s.files || {} };
+}
+window.renderScene = async function (sceneJson, scale) {
+  const { lib, s, elements, appState, files } = prep(sceneJson);
+  const blob = await lib.exportToBlob({ elements, appState, files, exportPadding: 24,
+    getDimensions: (w,h)=>({width:Math.round(w*(scale||2)),height:Math.round(h*(scale||2)),scale:scale||2}) });
+  const buf = await blob.arrayBuffer();
+  return b64(new Uint8Array(buf));
+};
+// 结构性校验：每个 region 的墨迹比例，用来判断文字是否真的画出来了
+window.analyze = async function (sceneJson, regions) {
+  const { lib, elements, appState, files } = prep(sceneJson);
+  const canvas = await lib.exportToCanvas({ elements, appState, files, exportPadding: 24,
+    getDimensions: (w,h)=>({width:Math.round(w*2),height:Math.round(h*2),scale:2}) });
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const out = { canvas: [W, H], regions: [] };
+  for (const r of regions) {
+    const x = Math.max(0, Math.round(r.x*2)), y = Math.max(0, Math.round(r.y*2));
+    const w = Math.min(W-x, Math.round(r.w*2)), h = Math.min(H-y, Math.round(r.h*2));
+    if (w<=0||h<=0) { out.regions.push({name:r.name, ink:-1}); continue; }
+    const d = ctx.getImageData(x,y,w,h).data;
+    let ink=0, tot=0;
+    for (let i=0;i<d.length;i+=4){ tot++; if (d[i]<200||d[i+1]<200||d[i+2]<200) ink++; }
+    out.regions.push({name:r.name, ink:+(ink/tot).toFixed(4), px:[w,h]});
+  }
+  return out;
+};
+window.READY = true;
+</script>
+</body></html>

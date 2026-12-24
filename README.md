@@ -6,7 +6,7 @@
 |---|---|---|
 | `learn-by-practice` | 围绕指定材料逐题诊断、练习与反馈 | 「learn by practice」/「learn-by-practice」 |
 | `yuque-open` | 语雀文档读写、目录、Markdown 美化上传；只需 `YUQUE_TOKEN`，可选 Cookie 传图 | 「语雀」「yuque」「上传到语雀」 |
-| `ww-excalidraw` | 语义化手绘解释图、PNG 与可编辑源文件、跨电脑素材配方 | 「Excalidraw」「手绘解释图」「结尾配图」 |
+| `ww-excalidraw` | 语义化手绘解释图、PNG 与可编辑源文件（含离线渲染管线与自检门禁） | 「Excalidraw」「手绘解释图」「结尾配图」 |
 
 ## 在 Multica 里安装
 
@@ -40,8 +40,7 @@ npx skills add WakerCN/personal-skills --skill ww-excalidraw -g
 
 `yuque-open` 需要先配置 `export YUQUE_TOKEN=<语雀 Token>`，企业空间再加 `YUQUE_HOST`，详见 `skills/yuque-open/SKILL.md`。
 
-`ww-excalidraw` 需要在执行端安装 Node.js 20+ 和 Chrome/Edge，在 Skill 目录运行 `npm ci`、`npm run build`、`npm run doctor`。
-macOS/Windows 分别安装依赖，素材通过独立库共享，配置 `WW_EXCALIDRAW_ASSETS`；详见 [安装说明](skills/ww-excalidraw/references/install.md) 与 [共享素材说明](skills/ww-excalidraw/references/assets.md)。
+`ww-excalidraw` 自带离线渲染产物（`render/www/` 的 Excalidraw bundle 与中文字体），只需要 Node.js 20+、本机 Chrome/Edge，以及 `render/` 下执行一次 `npm ci` 装 `puppeteer-core`。用法与硬要求见 `skills/ww-excalidraw/SKILL.md`，渲染流程：场景脚本 → `render/check.mjs` 自检 → `render/render.mjs` 出 PNG。
 
 ## 维护约定
 

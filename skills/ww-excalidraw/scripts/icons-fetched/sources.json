@@ -1,0 +1,202 @@
+{
+ "github": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/github.svg",
+  "slug": "github",
+  "hex": "#181717",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-13T06:44:30Z",
+  "sha256": "d2212df002a5b8291f85d9d5c0aa9fee9ede408a4d0a564d891afde57d9ebef9",
+  "file": "scripts/icons-fetched/github.png"
+ },
+ "openai": {
+  "tier": "site",
+  "url": "https://openai.com/apple-icon.png?apple-icon.3o0tf8iy4mx7y.png",
+  "srcSize": "180x180",
+  "fetchedAt": "2026-12-13T06:45:34Z",
+  "sha256": "ce3283009c2c5ec9a222f2b086caa4f72e1fb8a36e921228c87b78e5e3e7cd19",
+  "file": "scripts/icons-fetched/openai.png"
+ },
+ "dingtalk": {
+  "tier": "site",
+  "url": "https://gw.alicdn.com/imgextra/i3/O1CN014ZbI6ZTEhdC0ttN2_!!6000000003783-2-tps-444-444.png",
+  "srcSize": "444x444",
+  "fetchedAt": "2026-12-13T06:44:35Z",
+  "sha256": "edf0fd48aa4d243c93c529e5903c8e83ec45da57fb06ecdc0aa933eac5971411",
+  "file": "scripts/icons-fetched/dingtalk.png"
+ },
+ "excalidraw": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/excalidraw.svg",
+  "slug": "excalidraw",
+  "hex": "#6965DB",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-14T06:24:20Z",
+  "sha256": "b69fcdb3ce1e63a4965034581caaddd0e926629cb8120d3a70ac3c5137ba9f9f",
+  "file": "scripts/icons-fetched/excalidraw.png"
+ },
+ "mermaid": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/mermaid.svg",
+  "slug": "mermaid",
+  "hex": "#FF3670",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-14T06:24:24Z",
+  "sha256": "5f19ab15a531e41257803afbb5f956d075b0938e2a5943a6260f24faf9e966be",
+  "file": "scripts/icons-fetched/mermaid.png"
+ },
+ "apple": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/apple.svg",
+  "slug": "apple",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-14T11:23:09Z",
+  "sha256": "85040ff7823175bd03d1a922d4d46e085dac4df3737bab32197f2cb60475376e",
+  "file": "scripts/icons-fetched/apple.png"
+ },
+ "android": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/android.svg",
+  "slug": "android",
+  "hex": "#3DDC84",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-14T11:23:13Z",
+  "sha256": "3f5483f253b219d7bbdec4c3bb99f1d73a4d4f9d4e7c8d25c7df63e5ae3f1ab6",
+  "file": "scripts/icons-fetched/android.png"
+ },
+ "aliyun": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/alibabacloud.svg",
+  "slug": "alibabacloud",
+  "hex": "#FF6A00",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-15T06:48:29Z",
+  "sha256": "6fc9384fc10d54dcd6b06683ed67ee4a4be8253f71a99eab710c16d0e7fb6ea9",
+  "file": "scripts/icons-fetched/aliyun.png"
+ },
+ "googlegemini": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/googlegemini.svg",
+  "slug": "googlegemini",
+  "hex": "#8E75B2",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:46:18Z",
+  "sha256": "37225b2668d21c7901cd2057f7d7129e01008770e092d623fb383d1d269ca654",
+  "file": "scripts/icons-fetched/googlegemini.png"
+ },
+ "xai": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/x.svg",
+  "slug": "x",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:46:37Z",
+  "sha256": "5b63607527dfcc936bbfe6d29c1ce34cad347677625d02ef238554c46eb26f06",
+  "file": "scripts/icons-fetched/xai.png"
+ },
+ "opencode": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/opencode.svg",
+  "slug": "opencode",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:46:49Z",
+  "sha256": "66f57342c3cc3979b9279607f298bb08c1be19f913475e57b1c836f6c81d1328",
+  "file": "scripts/icons-fetched/opencode.png"
+ },
+ "kimi": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/kimi.svg",
+  "slug": "kimi",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:46:57Z",
+  "sha256": "1372eb830724c94099fca1112f1fc562e053cba99449eb9e2d1e16bc55791f79",
+  "file": "scripts/icons-fetched/kimi.png"
+ },
+ "minimax": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/minimax.svg",
+  "slug": "minimax",
+  "hex": "#E73562",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:47:02Z",
+  "sha256": "8e5865b5e3edaef14a738a9d9184f9bd9aea6769320d1fc94598313c0751762f",
+  "file": "scripts/icons-fetched/minimax.png"
+ },
+ "antigravity": {
+  "tier": "site",
+  "url": "https://antigravity.google/apple-touch-icon.png",
+  "srcSize": "180x180",
+  "fetchedAt": "2026-12-17T11:47:06Z",
+  "sha256": "5544811a56f9205ad656336d90c290b7db3250cc439c3b8979dda630d601ec9b",
+  "file": "scripts/icons-fetched/antigravity.png"
+ },
+ "codebuddy": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/codebuddy.svg",
+  "slug": "codebuddy",
+  "hex": "#6C4DFF",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:47:10Z",
+  "sha256": "29c2c8278f4b2181b95c583e72d9cdc01f37c69619f57385064cc9ae7eb107d3",
+  "file": "scripts/icons-fetched/codebuddy.png"
+ },
+ "githubcopilot": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/githubcopilot.svg",
+  "slug": "githubcopilot",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:47:13Z",
+  "sha256": "717b70a68d66b515cc25ff8ce47c6e0ea49786406293140d4e8d579b9741b9d7",
+  "file": "scripts/icons-fetched/githubcopilot.png"
+ },
+ "hermes": {
+  "tier": "site",
+  "url": "https://hermes-agent.nousresearch.com/docs/img/apple-touch-icon.png",
+  "srcSize": "180x180",
+  "fetchedAt": "2026-12-17T11:53:35Z",
+  "sha256": "fdc9a54b4044e31b095d74253797d7a2720345aa828c82f01e0c1cae3719d43e",
+  "file": "scripts/icons-fetched/hermes.png",
+  "note": "Nous Research Hermes Agent 官网；旧 simple-icons/hermes 是德国快递 Hermes，错误"
+ },
+ "zcode": {
+  "tier": "site",
+  "url": "https://zcode.z.ai/favicon-192x192.png",
+  "srcSize": "192x192",
+  "fetchedAt": "2026-12-17T11:58:38Z",
+  "sha256": "089bdfa74910eaed241eac46bf5d02bb5718f15d8d6b247a1ee61b3372c9c82c",
+  "file": "scripts/icons-fetched/zcode.png",
+  "note": "Z.ai ZCode 官网"
+ },
+ "pi": {
+  "tier": "site",
+  "url": "https://pi.dev/favicon.svg",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:58:38Z",
+  "sha256": "7860128587347759c363f3db4ae49e8286fe505bd83fa5581f4a8434e0448d9f",
+  "file": "scripts/icons-fetched/pi.png",
+  "note": "pi.dev 官网（Mario Zechner / Earendil）"
+ },
+ "workbuddy": {
+  "tier": "site",
+  "url": "https://download.codebuddy.ai/web/workbuddy-ai/1ddfdd928c7c91014d46ad913702ec4699cddc27/assets/logo.svg",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-17T11:58:38Z",
+  "sha256": "b9e40b39a490cf1b04aff37dc838560f6863c5c351cdb25e842ad3ee1a35bba6",
+  "file": "scripts/icons-fetched/workbuddy.png",
+  "note": "腾讯 WorkBuddy 官网 workbuddy.ai"
+ },
+ "rocket": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/rocket.svg",
+  "slug": "rocket",
+  "hex": "#D33847",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-23T09:13:03Z",
+  "sha256": "a7beb7201a9fa53ace98e474d9cc2f72d1db591ca71c91f978952240cd0627f1",
+  "file": "scripts/icons-fetched/rocket.png"
+ }
+}
