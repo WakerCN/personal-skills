@@ -341,6 +341,30 @@ for (const card of liveEls) {
   }
 }
 console.log("STATIC card_whitespace:", JSON.stringify(cardIssues));
+// ── 卡片右侧图标列对齐门禁（魏威 2026-12-24 第 29 轮定）──────────────────────
+// 病根：卡片宽按文字实测逐行自适应（ragged right），图标贴在每张卡自己的右内边距上，
+// 于是 icon 的 x 逐行飘开（r58：524 / 676 / 508 / 703），视觉上不整齐。
+// 口径：卡片右侧图标必须收进同一竖列——同图所有 role=card 卡片内 image 的水平中心 x 极差 > 2px FAIL。
+// 修复：卡片等宽到全图最长文字（或给图标留固定右列），图标 x = CARD_X + cardW - CARD_PAD_R - ICON_S。
+const CARD_ICON_COL_TOL = 2;
+const iconColIssues = [];
+{ const ic = [];
+  for (const card of liveEls) {
+    if (card.type !== "rectangle" || card.customData?.role !== "card") continue;
+    const cb = elBox(card);
+    for (const e of liveEls) {
+      if (e.type !== "image" || e === card) continue;
+      if (contains(cb, elBox(e))) { const b = elBox(e); ic.push(`${card.id}:${e.id}:${(b.x + b.w / 2).toFixed(1)}`); }
+    }
+  }
+  if (ic.length > 1) {
+    const xs = ic.map(s => +s.split(":").pop());
+    const spread = Math.max(...xs) - Math.min(...xs);
+    if (spread > CARD_ICON_COL_TOL) iconColIssues.push({ kind: "CARD_ICON_COL", spread: +spread.toFixed(1), tol: CARD_ICON_COL_TOL, items: ic });
+  }
+}
+console.log("STATIC card_icon_col:", JSON.stringify(iconColIssues));
+
 
 if (circled.length) {
   console.error(`FAIL 检测到 ${circled.length} 处带圈数字（①②③…⑩）：图上禁用，步骤序号改用自绘 STEP 徽章（实心圆角色块 + 白色普通数字）。`);
@@ -361,6 +385,14 @@ if (cardIssues.length) {
   console.error("     卡片宽按最长一行文字实测自适应：CARD_W = ceil(CARD_PAD_L + maxTextW + TEXT_GAP + ICON_S + CARD_PAD_R)；");
   console.error("     图标贴文字右侧 20px，不要用固定 CARD_W 把图标推到最右边；文字也不要写超长。");
   console.error("     命中明细：" + JSON.stringify(cardIssues, null, 1));
+  process.exit(1);
+}
+if (iconColIssues.length) {
+  console.error("FAIL 卡片右侧图标没有收进同一竖列（魏威 2026-12-24 第 29 轮：右侧 icon 要垂直对齐）：");
+  console.error("     卡片改成等宽：cardW 取全图最长文字实测值（ceil(CARD_PAD_L + maxTextW + TEXT_GAP + ICON_S + CARD_PAD_R)），");
+  console.error("     图标 x = CARD_X + cardW - CARD_PAD_R - ICON_S，所以所有行 icon 共用一条 x 列；");
+  console.error("     同时把每行文案写到接近等长（差 <= 48px），否则 CARD_HOLE 会拦。");
+  console.error("     命中明细：" + JSON.stringify(iconColIssues, null, 1));
   process.exit(1);
 }
 const shapeWarns = elemOverlaps.filter(o => o.kind === "SHAPE_OVER_SHAPE");

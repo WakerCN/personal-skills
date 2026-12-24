@@ -91,40 +91,47 @@ description: >
      「时间线的图明显画的太丑了…宽度太大了」，在聊天里左右滑、根本看不清
    - 固定版式：**左侧时间标签 → 竖主轴（分段画在 STEP 徽章之间，别穿徽章）→ STEP 徽章 → 窄卡片**，
      卡片内左对齐一行要点 + 一行补充，图标放卡内右侧垂直居中。画布宽 ~820、2× PNG 约 1624px 宽
-   - 尺寸常量（照 `scripts/scene-timeline.mjs`；**2026-12-24 迭代 32 起收紧留白**）：左基线 `EDGE_X=24`（= 导出自带 padding，
+   - 尺寸常量（照 `scripts/scene-timeline.mjs`；**2026-12-24 迭代 32 收紧留白，迭代 33 右侧图标垂直对齐**）：左基线 `EDGE_X=24`（= 导出自带 padding，
      标题 / 页脚都贴这条线）、`TIME_RIGHT=EDGE_X+52`（=76）、`BADGE=36`、
-     `SPINE_X=TIME_RIGHT+10+BADGE/2`（=104）、`CARD_X=SPINE_X+BADGE/2+10`（=132）；每行卡片宽 `cardW`
-     **不写死**，按该行最长文字实测 `cardW = ceil(CARD_PAD_L + max(tw(l1,19), tw(l2,15)) + TEXT_GAP + ICON_S + CARD_PAD_R)`
-     （`CARD_PAD_L=20, TEXT_GAP=20, ICON_S=44, CARD_PAD_R=14`）；`CARD_H=88, ROW_STEP=112`；卡片文字 `CARD_X+20`，首行 y+15 fs=19、
-     补充行 y+50 fs=15；图标 `x = CARD_X + cardW - CARD_PAD_R - ICON_S`（紧贴文字右侧 20px）；卡片挂 `customData:{role:"card"}`
+     `SPINE_X=TIME_RIGHT+10+BADGE/2`（=104）、`CARD_X=SPINE_X+BADGE/2+10`（=132）；卡片宽 `cardW`
+     **全图统一等宽**，取全图所有行最长一行文字的实测值 `cardW = ceil(CARD_PAD_L + maxTextW + TEXT_GAP + ICON_S + CARD_PAD_R)`
+     （`CARD_PAD_L=20, TEXT_GAP=20, ICON_S=44, CARD_PAD_R=14`），所以每行图标 `x = CARD_X + cardW - CARD_PAD_R - ICON_S`
+     全部落在同一条 x 列；`CARD_H=88, ROW_STEP=112`；卡片文字 `CARD_X+20`，首行 y+15 fs=19、
+     补充行 y+50 fs=15；图标垂直居中、贴文字右侧 `TEXT_GAP`，卡片挂 `customData:{role:"card"}`；
+     各行文案写到接近等长（最长与最短差 ≤48px），短行拉开就是用词补足，不是留空洞
    - 主轴用 `LN` 分段（`cyOf(i)+BADGE/2+4` → `cyOf(i+1)-BADGE/2-4`，颜色 `#ced4da` strokeWidth 4），
      整根贯穿会触发 `STROKE_THROUGH_SHAPE`（穿徽章）直接 FAIL
    - 徽章沿用 `STEP` 语义（`customData.role="step"`，尺寸 36、数字 fs=16），每个徽章与同行时间标签、图标写进
-     `alignRows`：`[badge_i, t_time_i, i_i]`
+     `alignRows`：`[badge_i, t_time_i, i_i]`；同行所有图标写进 `alignCols` 一组，声明图标同列
    - 文案：每步**一行要点 + 一行补充**，要点是「谁 / 发生了什么」，补充是「结果 / 单号 / 数字」；不写长句
 
-10. **留白收紧：左侧不留多余 gutter，卡片宽按文字实测自适应，中间不留空白带**（魏威 2026-12-24 定，XIA-477 第 27 轮）：
+10. **留白收紧 + 右侧图标垂直对齐**（魏威 2026-12-24 定，XIA-477 第 27 轮留白 / 第 29 轮对齐）：
    - 2026-12-24 的竖版卡片图（`out53`）被反馈「左边留白太多，右侧卡片中间也有过多留白」。病根有两个：
      ① 标题 / 副标题起在 x=56、主轴起在 x=140、卡片起在 x=168，左边缘凭空多出 100px 的 gutter；
      ② 卡片宽写死 716，文字最长只到 ~570，文字右缘到图标之间空出 200~470px 的空白带。
    - **左基线贴齐**：`EDGE_X = 24`（导出自带 `exportPadding: 24`，再往外加只会让左边发空）。标题 / 副标题 /
      STEP 徽章 / 页脚都从 `EDGE_X` 起；看板式布局里徽章 `x = EDGE_X`、`SPINE_X = EDGE_X + BADGE/2`、
      `CARD_X = EDGE_X + BADGE + 12`（徽章右缘到卡片左缘 12px）。
-   - **卡片宽按文字实测自适应（每行自己的宽）**：对每一行算 `textW = max(tw(l1, fs1), tw(l2, fs2), tw(l3, fs3))`，
-     `cardW = Math.ceil(CARD_PAD_L + textW + TEXT_GAP + ICON_S + CARD_PAD_R)`；
-     文字左内边距 `CARD_PAD_L = 20`，文字到图标 `TEXT_GAP = 20`，图标 `ICON_S = 44`，右内边距 `CARD_PAD_R = 14`；
-     图标 `x = CARD_X + cardW - CARD_PAD_R - ICON_S`。卡片左缘对齐、右缘随文字收口（ragged right），
-     所以**不要**把各行卡片 id 写进 `alignCols`（只对齐左边缘的话用 `alignLeft` 语义，或干脆不声明列对齐）。
-     **禁止**再写死一个 650~760 的宽度让每张卡一样宽、再把文字左边对齐、图标右边对齐——中间必然空一大段。
-     若确实要等宽卡片，就得把每行文字写到接近同一长度（差值 ≤ 48px），否则 check 的 `CARD_HOLE` 会拦。
-   - **不要为了塞满去拉长文案**：文字仍写短句；卡片跟着文字收窄。
+   - **右侧图标必须收进同一竖列**（第 29 轮，魏威：「gitlab，multica 这种右侧的 icon，我希望能够对齐，这样更加整齐一点，垂直方向上」）：
+     卡片改**全图等宽**——`cardW` 取全图所有行里最长一行文字的实测值
+     `cardW = Math.ceil(CARD_PAD_L + maxTextW + TEXT_GAP + ICON_S + CARD_PAD_R)`
+     （`CARD_PAD_L = 20`，文字到图标 `TEXT_GAP = 20`，图标 `ICON_S = 44`，右内边距 `CARD_PAD_R = 14`），
+     于是每行图标 `x = CARD_X + cardW - CARD_PAD_R - ICON_S` **全部落在同一条 x 列**；
+     卡片 `customData: { role: "card" }`，图标也写进 `alignCols` 同一组。
+     **不是写死一个 650~760 的常数**：`cardW` 仍由最长文字实测出来（长文字撑宽、短文字靠文案等长补上），
+     只是不再逐行各算各的宽（ragged right 会让图标逐行飘开：第 28 轮 r58 图标 x = 524 / 676 / 508 / 703）。
+   - **各行文案写到接近等长**：最长行与最短行的 `textW` 差 ≤ 48px（短行用词补足信息，不是留空洞）；
+     差太多时短行会出现 CARD_HOLE 或卡片中部空白带，回去改文案。
+   - **不要为了塞满去拉长文案**：文字仍写短句；卡片跟着最长文字收。
    - 篇末 / 页脚文案也不要超过卡片右缘太多；标题过长宁可拆短，别让整图右边被标题撑宽。
-   - **check.mjs 硬门禁**：给卡片矩形挂 `customData: { role: "card" }` 后，`check.mjs --static-only` 会实测
-     卡内水平留白——「文字右缘 → 右侧最近元素（图标）左缘」的空隙 `> 48px` 直接 FAIL（`CARD_HOLE`）；
-     卡内内容到卡片四边的 slack 超过 `32px` 也 FAIL（`CARD_SLACK`）。没挂 `role: "card"` 的矩形不参与这项检查。
+   - **check.mjs 硬门禁**（`--static-only` 段，挂了 `customData: { role: "card" }` 的矩形才参与）：
+     - `CARD_HOLE`：「文字右缘 → 右侧最近元素（图标）左缘」的空隙 `> 48px` 直接 FAIL；
+     - `CARD_SLACK`：卡内内容到卡片四边的 slack 超过 `32px` FAIL；
+     - `CARD_ICON_COL`（第 29 轮新增）：同图所有 `role: "card"` 卡片内 image 的水平中心 x 极差 `> 2px` FAIL。
    - 迭代 32 实测（7141 进度图 r57）：旧版 `CARD_X=168, CARD_W=716` 文字最长 ~450 → 新版 `EDGE_X=24, CARD_X=72`，
-     四行 `cardW = 440 / 493 / 577 / 460`（最长文字 341/395/478/362），整图从 1752×1677 收到 1346×1173，
-     文字右缘到图标从 ~280px 收到固定 20px。
+     整图从 1752×1677 收到 1346×1173，文字右缘到图标从 ~280px 收到 20px；
+     迭代 33（r59）：等宽 `cardW` 取全图最长文字实测，四行文案写到 426/417/406/420，图标同列 x=699，
+     卡宽 521，四行文字右缘到图标 21~41px 都在 CARD_HOLE 48px 内。
 
 ## 交付形态（关键）
 
@@ -220,6 +227,8 @@ node $D/render/render.mjs out/scene.json out/diagram.png 2
   - `col`：同组元素水平中心 x 不齐
   - `step`：有 `customData.role === "step"` 的 STEP 徽章没写进 `alignRows`
 - 这三类都直接 `exit 1`（`--static-only` 门禁同样拦，render 会 `REFUSE`）
+- `STATIC card_whitespace` 非空 → 卡内留白超限：`CARD_HOLE`（文字右缘到图标 > 48px）或 `CARD_SLACK`（内容贴不到卡边 < 32px slack）
+- `STATIC card_icon_col` 非空 → 同图 `role:"card"` 卡片内图标水平中心 x 极差 > 2px，没收进同一竖列：卡片改等宽（`cardW` 取全图最长文字实测），并把各行文案拉到等长
 
 ## 建议画布
 

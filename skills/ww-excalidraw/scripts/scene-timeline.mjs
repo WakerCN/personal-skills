@@ -102,10 +102,15 @@ const rows = [
 
 const ROW_Y0 = 128;
 const cyOf = (i) => ROW_Y0 + i * ROW_STEP + CARD_H / 2;
-// 每行卡片宽按自己的最长文字实测（ragged right），不留文字到图标的空白带
+// 每行文字宽实测，卡片全图等宽（取最长一行）→ 右侧图标收进同一条 x 列（魏威 2026-12-24 第 29 轮）
+const maxTextW = Math.max(...rows.map(r => Math.max(tw(r.l1, 19), tw(r.l2, 15))));
+const CARD_W = Math.ceil(CARD_PAD_L + maxTextW + TEXT_GAP + ICON_S + CARD_PAD_R);
 rows.forEach(r => {
-  r.cardW = Math.ceil(CARD_PAD_L + Math.max(tw(r.l1, 19), tw(r.l2, 15)) + TEXT_GAP + ICON_S + CARD_PAD_R);
+  r.cardW = CARD_W;
+  r.textW = Math.max(tw(r.l1, 19), tw(r.l2, 15));
 });
+console.log("cardW", CARD_W, "textW", rows.map(r => Math.round(r.textW)).join("/"),
+  "图标列 x", CARD_X + CARD_W - CARD_PAD_R - ICON_S);
 
 // 主轴：分段画在徽章之间，不穿徽章（整根贯穿会 STROKE_THROUGH_SHAPE FAIL）
 for (let i = 0; i < rows.length - 1; i++) {
@@ -115,6 +120,7 @@ for (let i = 0; i < rows.length - 1; i++) {
 }
 
 const alignRows = [];
+const alignCols = [[]]; // 第 1 组：所有行右侧图标，必须同一条 x 列
 rows.forEach((r, i) => {
   const y = ROW_Y0 + i * ROW_STEP;
   const cy = y + CARD_H / 2;
@@ -134,6 +140,7 @@ rows.forEach((r, i) => {
   // 图标（卡内右侧，紧贴文字右侧 TEXT_GAP，垂直居中）
   IMG(`i_${i}`, CARD_X + r.cardW - CARD_PAD_R - ICON_S, cy - ICON_S / 2, ICON_S, r.icon + ".png", r.icon);
   alignRows.push([`badge${i}`, `t_time${i}`, `i_${i}`]);
+  alignCols[0].push(`i_${i}`);
 });
 
 // ── 页脚 ──
@@ -144,7 +151,7 @@ fs.writeFileSync("out/scene.json", JSON.stringify({
   type: "excalidraw", version: 2, source: "ww-excalidraw",
   elements: els, files,
   appState: { viewBackgroundColor: "#ffffff", gridSize: null },
-  customData: { alignRows },
+  customData: { alignRows, alignCols },
 }, null, 1));
 
 const RW = Math.max(...rows.map(r => CARD_X + r.cardW - EDGE_X), 600);
