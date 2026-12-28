@@ -30,14 +30,18 @@ description: >
      官网层三道约束：必须 HTTPS；必须由首页 `<link rel=icon|apple-touch-icon>` 声明（信任锚是声明，不是域名，`gw.alicdn.com`、`a.slack-edge.com` 这类品牌自家 CDN 照收）；**源图长边 <64px 直接拒**、降下一候选，全不够才退 badge——32px 的 favicon 放大到 512 必糊。台账无 `srcSize` 的历史条目按不可信重取；退 badge 时会清掉旧的 `icons-fetched/<stem>.png` 与 `icons-rounded/<stem>@256.png`，避免 `IMG()` 捞到上一版糊图。
      **允许不完美**：品牌对、版本或官方色旧一点都可以接受。**不允许**用 Excalidraw 自带图形拼一个「看着像」的标记冒充官方 logo（这正是 XIA-602 报的原缺陷）。
      取不到就画文字徽标：`BADGE(id, x, y, size, "品牌名")`（虚线圆角框 + 品牌名，`fontFamily 2`），回复里写一句「X 未取到官方图标，用文字徽标」。
-     **内部系统例外**：Metis、Atlas、小哈系列这类公司内部系统**一律只从 `WW-Icon/` 取**，禁止联网抓——外网根本没有，抓到也是错的，抓到别家的 logo 更糟。
+     **内部系统也去抓，不是只从 `WW-Icon/` 取**（魏威 2026-12-28 / XIA-727 定，取代 XIA-627「禁止联网抓」例外）：Metis、Atlas、小哈系列、SET、风险平台这类公司内部系统，`WW-Icon/` 里没有时**要去该平台的内网页面找真 logo**，不是直接画文字胶囊。链路：`WW-Icon/` →（缺失时）打开该平台内网页面取 favicon 或页头 logo → `PILL`/`BADGE`。
+     - 只允许公司内网域名（`*.hellobike.cn` / `*.hellobike.com`），禁止把内部系统的抓取请求发到外网；simple-icons 这类公网库对内部系统必然查不到，直接跳过该层。
+     - 内部平台多为 SPA：`<link rel="icon">` 常是 Vite 脚手架的 `vite.svg` 默认图标（长边够但是假 logo），**不可采信**；真实 logo 是 JS 渲染的页头图（`img[alt="logo"]` / 页头首个 `<img>`），要开浏览器读 DOM 才拿得到（用 `ego-browser`）。别只跑 `fetch-icon.mjs` 的静态 `<link>` 解析就当抓过了。
+     - 取到的图落 `scripts/icons-fetched/` 并在 `sources.json` 记来源（`tier: "site"` + 真实 url）；随后跑 `round-icons.py --src icons-fetched --out icons-rounded`。
+     - 真取不到（页面需登录、logo 是纯文字、图 <64px）才退回 `PILL()`/`BADGE()`，并在回复里说明抓过哪个页面、为什么没拿到。
      魏威想换图时，把正确的图丢进 `WW-Icon/`，第 1 层自动命中覆盖，不用改脚本。
    - **阶段 / 关卡类卡片：顶部一个「阶段语义 icon」大号居中，文字在下面居中（两行式）**（魏威 2026-12-17 第④轮定）：
      - 卡片顶部放一个**代表这个阶段整体含义**的 icon（如需求评审 = 文档 + 绿勾、方案评审 = 架构框图、AI 单元测试 = 烧瓶 + 绿勾、提测 CR = 放大镜 + `</>`、接口深度测试 = 对插接口 + 往返箭头），**icon 要比文字大**（64px 对 20px 字），**icon 在上、阶段名文字在下且水平居中**；下面再排 skill 名 / 执行者 / 纯文字说明
      - 这类概念性阶段 icon 可以用 Excalidraw 基础形状手绘（`RECT`/`ELL`/`LINE`/`CHECK`），它表达的是「这个阶段在干什么」，**不是**品牌 logo；「禁止手绘冒充**品牌 logo**」那条禁令只管 logo，两者别混
      - **工具 / 平台 / 梯队名单用纯文字**，不要在每个梯队行里再堆一排小 logo（魏威第④轮：小图标太多反而乱）；只有画到具体工具/系统本身、或整张图的核心比喻对象时才用真实 logo（如闸门上的 Metis）
-     - 确实需要展示平台 logo 时（非梯队名单场景）：真实 logo 一律挂在对得上名字的位置；没有官方图标的平台用 `PILL()` 虚线文字胶囊，不要拿同名近似图标顶替（举例：GitHub Copilot 的图标 ≠ 通知里的「Pilot 平台」）；内部系统（Metis / Atlas / 小哈系列）一律只从 `WW-Icon/` 取，禁止联网抓
-     - 取图链路照旧：`WW-Icon/` → `fetch-icon.mjs`（simple-icons → 官网 favicon → 徽标）→ `BADGE`/`PILL`
+     - 确实需要展示平台 logo 时（非梯队名单场景）：真实 logo 一律挂在对得上名字的位置；先按链路取图（`WW-Icon/` → `fetch-icon.mjs` → 内部系统开浏览器读内网页面 DOM → `BADGE`/`PILL`），**内部系统也照此自己抓，不要因为是内部系统就直接画 `PILL()`**；确实没有官方图标的平台才用 `PILL()` 虚线文字胶囊，不要拿同名近似图标顶替（举例：GitHub Copilot 的图标 ≠ 通知里的「Pilot 平台」）
+     - 取图链路照旧：`WW-Icon/` → `fetch-icon.mjs`（simple-icons → 官网 favicon → 徽标）→ 内部系统缺图时开浏览器读内网页面取 logo → `BADGE`/`PILL`
    - **logo 一律带圆角 + 外描边**（魏威 2026-11-23 定）：Excalidraw 的 image 元素没有 roundness 属性，方角贴图在白底上边界发飘，所以圆角必须在 PNG 侧做掉。画图脚本的 `IMG()` 默认读 `scripts/icons-rounded/{stem}@256.png`（`round-icons.py` 产出：等比裁切 → alpha 圆角蒙版 → 4x 超采样 → 叠一层 `#ced4da` 2px 外描边）。`WW-Icon/` 新增 logo 后先跑一次 `python3 scripts/round-icons.py`（增量，源图没变自动跳过），再画。只有要刻意展示「改前方角样子」时才用原始目录。
    - **logo 四周必须留白**（魏威 2026-11-25 定 / XIA-443）：只做圆角不够——glyph 类（deepseek / figma / 钉钉 这种透明底字形）被 `ImageOps.fit` 铺满画布后，标记贴住四边，圆角一裁还切掉笔画出头，看着局促不规整。`round-icons.py` 现在按类分别处理：**plate**（满幅色板，如 claude / omp / 语雀 / 微信 / multica）保持满幅；**glyph** 先 alpha 紧致裁切，再等比缩到画布 **74%**（`GLYPH_BOX`）居中放到透明画布，四周留 ~13%。分类靠「内缩 4% 中心区不透明覆盖率 ≥0.85」，不依赖文件名清单。
      **这是硬门，不是建议**：`render/check.mjs` 会实测场景里每张嵌入 PNG 的 alpha 边距，glyph 类 <8% 直接 `exit 1`（`STATIC icon_padding` 一行给出每张图的 `kind / coverage / margin`）。刻意要展示改前贴边样子的 `IMG_RAW` 场景，在 scene 里显式声明 `customData.iconPaddingSkip: ["file_xxx"]` 放行。

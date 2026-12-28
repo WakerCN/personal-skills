@@ -139,6 +139,13 @@
   "size": 256,
   "stem": "aliyun"
  },
+ "56033c5dbcdc6a5e46bb2d513f34890a": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "SET"
+ },
  "567e790684a3ae67dffea2ce6dfa06c4": {
   "box": 0.9688,
   "kind": "plate",
@@ -257,6 +264,13 @@
   "margin": 0.1289,
   "size": 256,
   "stem": "sunflower"
+ },
+ "ac041d72ac1514469127ffd67f6dbfb0": {
+  "box": 0.9688,
+  "kind": "plate",
+  "margin": 0.0156,
+  "size": 256,
+  "stem": "风险平台"
  },
  "bc39157f2852a9649ff6bacc3ad60a87": {
   "box": 0.7422,

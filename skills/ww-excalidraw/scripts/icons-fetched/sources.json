@@ -198,5 +198,21 @@
   "fetchedAt": "2026-12-23T09:13:03Z",
   "sha256": "a7beb7201a9fa53ace98e474d9cc2f72d1db591ca71c91f978952240cd0627f1",
   "file": "scripts/icons-fetched/rocket.png"
+ },
+ "SET": {
+  "tier": "site",
+  "url": "https://set.hellobike.cn/favicon.png",
+  "srcSize": "981x981",
+  "fetchedAt": "2026-12-28T02:41:54Z",
+  "sha256": "9db4916956a1cc44d562147b1980801c5a526d80acbabc88e4fc3b380746d79f",
+  "file": "scripts/icons-fetched/SET.png"
+ },
+ "风险平台": {
+  "tier": "site",
+  "url": "https://m.hellobike.com/resource/gallery/45/SYuNzF9B_20240904193109.jpg",
+  "srcSize": "1166x1164",
+  "fetchedAt": "2026-12-28T02:41:54Z",
+  "sha256": "86a8c5620c5fd2d7058ff4bdfaf4ce57f91db4c8aa0270fae49c9ce04c1704d0",
+  "file": "scripts/icons-fetched/风险平台.png"
  }
 }
