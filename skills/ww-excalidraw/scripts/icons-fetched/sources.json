@@ -214,5 +214,13 @@
   "fetchedAt": "2026-12-28T02:41:54Z",
   "sha256": "86a8c5620c5fd2d7058ff4bdfaf4ce57f91db4c8aa0270fae49c9ce04c1704d0",
   "file": "scripts/icons-fetched/风险平台.png"
+ },
+ "易清分": {
+  "tier": "site",
+  "url": "https://fat-clear-settle.hellobike.cn/fav.png?a=1",
+  "srcSize": "207x207",
+  "fetchedAt": "2026-12-28T13:13:45Z",
+  "sha256": "909e442b3d78ba4f2ba9af927fffeccb51935737817d760b8a54d4f9deebac22",
+  "file": "scripts/icons-fetched/易清分.png"
  }
 }
