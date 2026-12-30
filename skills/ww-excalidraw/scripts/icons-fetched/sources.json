@@ -222,5 +222,14 @@
   "fetchedAt": "2026-12-28T13:13:45Z",
   "sha256": "909e442b3d78ba4f2ba9af927fffeccb51935737817d760b8a54d4f9deebac22",
   "file": "scripts/icons-fetched/易清分.png"
+ },
+ "ab": {
+  "tier": "site",
+  "url": "https://m.hellobike.com/AppABPlatformWeb/PRO/1.0.0/assets/ab.749c6104.png",
+  "srcSize": "179x80",
+  "fetchedAt": "2026-12-29T13:03:09Z",
+  "sha256": "179cfb70f04f3373b961dc7f7f0bfc72670d751094511b5b085f701d5bf150de",
+  "file": "scripts/icons-fetched/ab.png",
+  "note": "AB 实验平台页头 logo（ab.hellobike.cn 实验详情页 img 实抓），原图白底已转透明"
  }
 }

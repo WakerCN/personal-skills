@@ -377,6 +377,13 @@
   "size": 256,
   "stem": "jarvis"
  },
+ "e1d084d82192e64b7873fe77634f8540": {
+  "box": 0.7344,
+  "kind": "glyph",
+  "margin": 0.1328,
+  "size": 256,
+  "stem": "ab"
+ },
  "e3f1bee1f9e2b99ca859c03ca0cb2493": {
   "box": 0.7383,
   "kind": "glyph",
