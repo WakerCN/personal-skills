@@ -160,6 +160,13 @@
   "size": 256,
   "stem": "kiro"
  },
+ "5a0dbc583466a4bc812efc2fdc152215": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "json"
+ },
  "5dad9745e032e80381c496d603b8e084": {
   "box": 0.7422,
   "kind": "glyph",

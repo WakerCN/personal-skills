@@ -94,60 +94,38 @@ function IMG(id, x, y, size, file, name) {
   els.push(e); return e;
 }
 
-// ── 字段前缀语义图标（自绘小图元；Excalidraw 字库不能渲染 emoji）──
-const ICON_PAL = {
-  pk: "#d9480f", fk: "#e8590c", status: "#2f9e44",
-  time: "#1971c2", count: "#7048e8", money: "#9c36b5", type: "#495057",
+// ── 字段前缀语义图标：只用于数据库层概念（PK / FK），带圆角底色 ──
+const ICON_STYLE = {
+  pk: { bg: "#fff3bf", fg: "#d9480f" },
+  fk: { bg: "#ffe8cc", fg: "#e8590c" },
 };
-function ICON(id, kind, x, y) {
-  const col = ICON_PAL[kind] || "#5A6066";
-  const o = { strokeColor: col, backgroundColor: "transparent", roughness: 0, strokeWidth: 1.6 };
+function ICON(id, kind, bx, by) {
+  const st = ICON_STYLE[kind];
+  if (!st) throw new Error("unknown icon kind: " + kind);
+  // 20×20 圆角背景（只有底色、无边框），让图标更醒目又不添线框
+  els.push(base(id + "_bg", "rectangle", bx, by, 20, 20, {
+    strokeColor: "transparent", backgroundColor: st.bg, roughness: 0, strokeWidth: 0,
+    roundness: { type: 3 },
+  }));
+  const o = { strokeColor: st.fg, backgroundColor: "transparent", roughness: 0, strokeWidth: 1.6 };
   if (kind === "pk") {
     // 钥匙：圆环 + 杆 + 齿
-    els.push(base(id + "_ring", "ellipse", x + 1, y + 3, 8, 8, o));
-    LN(id + "_s", x + 11, y + 7, [[0, 0], [7, 0]], o);
-    LN(id + "_a", x + 14, y + 7, [[0, 0], [0, 4]], o);
-    LN(id + "_b", x + 17, y + 7, [[0, 0], [0, 3]], o);
+    els.push(base(id + "_ring", "ellipse", bx + 2, by + 6, 8, 8, o));
+    LN(id + "_s", bx + 12, by + 10, [[0, 0], [7, 0]], o);
+    LN(id + "_a", bx + 15, by + 10, [[0, 0], [0, 4]], o);
+    LN(id + "_b", bx + 18, by + 10, [[0, 0], [0, 3]], o);
   } else if (kind === "fk") {
     // 链环：两个相扣的环
-    els.push(base(id + "_l", "ellipse", x, y + 3, 9, 9, o));
-    els.push(base(id + "_r", "ellipse", x + 6, y + 3, 9, 9, o));
-  } else if (kind === "status") {
-    // 红绿灯：三颗灯
-    els.push(base(id + "_box", "rectangle", x + 2, y + 1, 9, 13, Object.assign({}, o, { roundness: { type: 3 } })));
-    DOT(id + "_r", x + 6.5, y + 4.5, 1.6, "#fa5252");
-    DOT(id + "_y", x + 6.5, y + 7.5, 1.6, "#fab005");
-    DOT(id + "_g", x + 6.5, y + 10.5, 1.6, "#40c057");
-  } else if (kind === "time") {
-    // 时钟：圆 + 指针
-    els.push(base(id + "_c", "ellipse", x + 1, y + 1, 13, 13, o));
-    LN(id + "_h1", x + 7.5, y + 4, [[0, 0], [0, 4.5]], o);
-    LN(id + "_h2", x + 7.5, y + 8.5, [[0, 0], [3.5, 0]], o);
-  } else if (kind === "count") {
-    // 沙漏：天数 / 数量
-    LN(id + "_t", x + 3, y + 2, [[0, 0], [10, 0]], o);
-    LN(id + "_b", x + 3, y + 13, [[0, 0], [10, 0]], o);
-    LN(id + "_l", x + 3, y + 2, [[0, 0], [5, 5.5], [0, 11]], o);
-    LN(id + "_r", x + 13, y + 2, [[0, 0], [-5, 5.5], [0, 11]], o);
-  } else if (kind === "money") {
-    // 硬币：圆 + ¥
-    els.push(base(id + "_c", "ellipse", x + 1, y + 1, 13, 13, o));
-    LN(id + "_v", x + 7.5, y + 4, [[0, 0], [0, 7.5]], o);
-    LN(id + "_l", x + 4.5, y + 4, [[0, 0], [3, 3.5]], o);
-    LN(id + "_r", x + 10.5, y + 4, [[0, 0], [-3, 3.5]], o);
-    LN(id + "_h1", x + 5, y + 8, [[0, 0], [5, 0]], o);
-    LN(id + "_h2", x + 5, y + 10, [[0, 0], [5, 0]], o);
-  } else if (kind === "type") {
-    // 菱形：枚举 / 类型
-    els.push(base(id + "_d", "diamond", x + 3, y + 2, 11, 11, o));
+    els.push(base(id + "_l", "ellipse", bx + 2, by + 6, 9, 9, o));
+    els.push(base(id + "_r", "ellipse", bx + 8, by + 6, 9, 9, o));
   }
 }
 
-// ────────── 画面：免时长扣减 4 张表的 ER 关系（v2：中文语义表名 + 字段语义图标）──────────
+// ────────── 画面：免时长扣减 4 张表的 ER 关系（v2：中文语义表名 + 仅数据库层语义图标）──────────
 const W = 1820, H = 1180;
 const DARK = "#343a40", GREY = "#5A6066", PKC = "#1971c2", FKC = "#e8590c";
 const HEAD_H = 42, ROW_H = 24, TBL_H = 278, BODY_H = TBL_H - HEAD_H;
-const K_X = 32, V_X = 212, ICON_X = 12;
+const K_X = 42, V_X = 222, ICON_X = 10;
 
 const THEMES = {
   duration:   { fill: "#a5d8ff", stroke: "#1971c2" },
@@ -168,7 +146,7 @@ function TABLE(id, x, y, w, title, sub, rows, theme) {
   const y0 = y + 77;
   rows.forEach((r, i) => {
     const yy = y0 + i * ROW_H;
-    if (r.icon) ICON(id + "_i" + i, r.icon, x + ICON_X, yy);
+    if (r.icon) ICON(id + "_i" + i, r.icon, x + ICON_X, yy - 2);
     T(id + "_k" + i, x + K_X, yy, r.k, 13, r.kc || DARK);
     T(id + "_v" + i, x + V_X, yy, r.v, 13, GREY);
   });
@@ -294,9 +272,9 @@ const LEG = [
 ];
 let lx = 112;
 LEG.forEach(([kind, label], i) => {
-  ICON("lg" + i, kind, lx, 1119);
-  T("lg_t" + i, lx + 26, 1118, label, 13, GREY);
-  lx += 26 + tw(label, 13) + 46;
+  ICON("lg" + i, kind, lx, 1116);
+  T("lg_t" + i, lx + 30, 1118, label, 13, GREY);
+  lx += 30 + tw(label, 13) + 46;
 });
 console.log("legend end x:", Math.round(lx));
 
@@ -319,7 +297,7 @@ for (const e of els) {
 }
 
 fs.mkdirSync("out", { recursive: true });
-fs.writeFileSync("out/uml-v3-scene.json", JSON.stringify({
+fs.writeFileSync("out/uml-v5-scene.json", JSON.stringify({
   type: "excalidraw", version: 2, source: "ww-excalidraw",
   elements: els, files,
   customData: {
@@ -328,7 +306,7 @@ fs.writeFileSync("out/uml-v3-scene.json", JSON.stringify({
   },
   appState: { viewBackgroundColor: "#ffffff", gridSize: null },
 }, null, 1));
-fs.writeFileSync("uml-v3-regions.json", JSON.stringify([
+fs.writeFileSync("uml-v5-regions.json", JSON.stringify([
   { name: "标题", x: 55, y: 18, w: 900, h: 108 },
   { name: "表1 duration", x: 60, y: 210, w: 430, h: 278 },
   { name: "表2 deduction", x: 690, y: 210, w: 450, h: 278 },

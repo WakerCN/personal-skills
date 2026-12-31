@@ -231,5 +231,15 @@
   "sha256": "179cfb70f04f3373b961dc7f7f0bfc72670d751094511b5b085f701d5bf150de",
   "file": "scripts/icons-fetched/ab.png",
   "note": "AB 实验平台页头 logo（ab.hellobike.cn 实验详情页 img 实抓），原图白底已转透明"
+ },
+ "json": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/json.svg",
+  "slug": "json",
+  "hex": "#000000",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-30T09:35:23Z",
+  "sha256": "ee7ecf35a368cfc0c3d892a43049fd3e929a1daa08a61c78a0014157aa16edbe",
+  "file": "scripts/icons-fetched/json.png"
  }
 }
