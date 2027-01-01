@@ -258,6 +258,13 @@
   "size": 256,
   "stem": "ccr"
  },
+ "9ac2b4ed76cd6b570dc697f986206cff": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "飞书"
+ },
  "9b5a7de966963acfdd24d38207df1b8a": {
   "box": 0.7422,
   "kind": "glyph",
@@ -411,6 +418,13 @@
   "margin": 0.1309,
   "size": 256,
   "stem": "钉钉"
+ },
+ "f43a4486a0604636565692275dff07fe": {
+  "box": 0.7422,
+  "kind": "glyph",
+  "margin": 0.1289,
+  "size": 256,
+  "stem": "xiaomi"
  },
  "f4936c2d42676e53daebcffdd86e56b9": {
   "box": 0.7422,

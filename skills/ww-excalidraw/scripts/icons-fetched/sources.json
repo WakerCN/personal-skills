@@ -241,5 +241,23 @@
   "fetchedAt": "2026-12-30T09:35:23Z",
   "sha256": "ee7ecf35a368cfc0c3d892a43049fd3e929a1daa08a61c78a0014157aa16edbe",
   "file": "scripts/icons-fetched/json.png"
+ },
+ "飞书": {
+  "tier": "site",
+  "url": "https://lf-package-cn.feishucdn.com/obj/feishu-static/lark/open/website/favicon-logo.svg",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-31T02:27:54Z",
+  "sha256": "d55b195067c53ed9af0dd5fa0089ad38508dd4409d5cd3445cda511cf13beb81",
+  "file": "scripts/icons-fetched/飞书.png"
+ },
+ "xiaomi": {
+  "tier": "simple-icons",
+  "url": "https://cdn.jsdelivr.net/npm/simple-icons@16/icons/xiaomi.svg",
+  "slug": "xiaomi",
+  "hex": "#FF6900",
+  "srcSize": "vector",
+  "fetchedAt": "2026-12-31T08:04:11Z",
+  "sha256": "110826ba62e1d334d4595fea78cb10b613a9f0403b5dacd7e053320d0e08a809",
+  "file": "scripts/icons-fetched/xiaomi.png"
  }
 }
